@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>KRP-CN | Stock Market Advisory</title>
+  <!-- Google Fonts & Simple CSS Reset -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f5f7fb;
+      color: #1e293b;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* container utility */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* header / navigation */
+    header {
+      background: #0a2540;
+      color: white;
+      padding: 18px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    .header-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .logo h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .logo p {
+      font-size: 0.85rem;
+      opacity: 0.85;
+      font-weight: 400;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.2s;
+      font-size: 1rem;
+    }
+
+    .nav-links a:hover {
+      color: #ffd966;
+      transform: translateY(-1px);
+    }
+
+    /* hero section */
+    .hero {
+      background: linear-gradient(135deg, #0f2b3d 0%, #1b4a6e 100%);
+      color: white;
+      padding: 70px 0 80px;
+    }
+
+    .hero-content {
+      max-width: 700px;
+    }
+
+    .hero h2 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      opacity: 0.92;
+      margin-bottom: 30px;
+    }
+
+    .contact-badge {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(4px);
+      padding: 20px 24px;
+      border-radius: 28px;
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-top: 12px;
+    }
+
+    .contact-badge span {
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* section titles */
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 32px;
+      border-left: 6px solid #f5a623;
+      padding-left: 20px;
+      color: #0a2540;
+    }
+
+    /* about / contact cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 32px;
+      margin: 48px 0;
+    }
+
+    .info-card {
+      background: white;
+      border-radius: 28px;
+      padding: 32px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.05);
+      transition: 0.25s ease;
+      border: 1px solid #e9eef3;
+    }
+
+    .info-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.1);
+    }
+
+    .info-card h3 {
+      font-size: 1.7rem;
+      margin-bottom: 20px;
+      color: #0f2b3d;
+    }
+
+    .detail-line {
+      margin: 14px 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 1.05rem;
+    }
+
+    .icon-em {
+      font-weight: 700;
+      background: #eef2ff;
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 60px;
+      color: #1e4a76;
+    }
+
+    .address-block {
+      margin-top: 16px;
+      line-height: 1.6;
+      font-style: normal;
+    }
+
+    /* page sections container */
+    .page-section {
+      background: white;
+      margin: 40px 0;
+      border-radius: 32px;
+      padding: 40px 32px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+      border: 1px solid #eef2f8;
+    }
+
+    .page-section h2 {
+      font-size: 1.9rem;
+      margin-bottom: 24px;
+      color: #0f2b3d;
+    }
+
+    .legal-text {
+      color: #2c3e50;
+      line-height: 1.7;
+    }
+
+    .legal-text h3 {
+      margin: 24px 0 12px 0;
+      font-size: 1.4rem;
+    }
+
+    .legal-text p, .legal-text ul {
+      margin-bottom: 16px;
+    }
+
+    .legal-text ul {
+      padding-left: 28px;
+    }
+
+    footer {
+      background: #0a2540;
+      color: #cddfe7;
+      padding: 40px 0 24px;
+      margin-top: 60px;
+      font-size: 0.9rem;
+    }
+
+    .footer-flex {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+      border-bottom: 1px solid #2c4c6e;
+      padding-bottom: 28px;
+      margin-bottom: 20px;
+    }
+
+    .footer-copyright {
+      text-align: center;
+      font-size: 0.85rem;
+      opacity: 0.7;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: #cddfe7;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: #ffd966;
+    }
+
+    button, .btn-like {
+      background: #f5a623;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    hr {
+      margin: 20px 0;
+      border: 0;
+      height: 1px;
+      background: linear-gradient(to right, #e0e7ef, transparent);
+    }
+
+    @media (max-width: 780px) {
+      .hero h2 { font-size: 2rem; }
+      .header-flex { flex-direction: column; text-align: center; }
+      .nav-links { justify-content: center; }
+      .section-title { font-size: 1.6rem; }
+      .page-section { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container header-flex">
+    <div class="logo">
+      <h1>KRP-CN</h1>
+      <p>Stock Market | Research & Advisory</p>
+    </div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#terms">Terms</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO / HOME section -->
+  <section id="home">
+    <div class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <h2>Trade Smarter with <br>Market Intelligence</h2>
+          <p>Professional stock market insights, research-backed strategies, and personalized advisory. Your trusted partner for wealth creation.</p>
+          <div class="contact-badge">
+            <span>📞 8056099979</span>
+            <span>✉️ krprabhu.pcsnews@gmail.com</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <!-- About Page Section -->
+    <section id="about">
+      <div class="page-section">
+        <h2>📈 About KRP-CN</h2>
+        <div class="legal-text">
+          <p><strong>KRP-CN Stock Market</strong> is a premier stock market advisory firm based in Chennai, dedicated to empowering retail and institutional investors with actionable equity research, technical & fundamental insights, and risk-managed trading strategies.</p>
+          <p>Founded with the vision to bridge the gap between complex market dynamics and individual investors, we offer disciplined research, market trend analysis, and personalized portfolio guidance. Our approach combines data-driven models with decades of market experience.</p>
+          <p>We believe in transparency, integrity, and long-term client relationships. Whether you are a beginner or a seasoned trader, KRP-CN delivers clarity and confidence in every market cycle.</p>
+          <hr>
+          <p><strong>📍 Registered Office:</strong> SOWDHARYAALAGIRI BUILDING, NO 201, GROUND FLOOR, HABIBULLAH ROAD, T.NAGAR, CHENNAI - 600017.</p>
+          <p><strong>📞 Direct Contact:</strong> 8056099979 &nbsp;|&nbsp; <strong>Email:</strong> krprabhu.pcsnews@gmail.com</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Page (separate card style) -->
+    <section id="contact">
+      <div class="page-section">
+        <h2>📞 Contact & Office Details</h2>
+        <div class="grid-2" style="margin-top: 0;">
+          <div class="info-card">
+            <h3>📍 Visit Us</h3>
+            <div class="address-block">
+              <p><strong>SOWDHARYAALAGIRI BUILDING</strong><br>
+              NO 201, GROUND FLOOR, HABIBULLAH ROAD,<br>
+              T.NAGAR, CHENNAI - 600017.<br>
+              Tamil Nadu, India</p>
+              <div class="detail-line"><span class="icon-em">📞</span> 8056099979</div>
+              <div class="detail-line"><span class="icon-em">✉️</span> krprabhu.pcsnews@gmail.com</div>
+            </div>
+          </div>
+          <div class="info-card">
+            <h3>⏳ Business Hours</h3>
+            <p>Monday – Friday: 9:30 AM – 5:30 PM (IST)<br>
+            Saturday: 10:00 AM – 2:00 PM (by appointment)<br>
+            Sunday & Market Holidays: Closed</p>
+            <p style="margin-top: 16px;"><strong>📱 Support & Advisory:</strong> For queries regarding stock recommendations, portfolio review or account assistance, feel free to call or email. We strive to respond within 4 business hours.</p>
+          </div>
+        </div>
+        <div style="background: #f8fafc; padding: 24px; border-radius: 24px; margin-top: 8px;">
+          <p style="font-weight: 500;">🔔 <strong>Professional Disclaimer:</strong> Stock market investments are subject to market risks. Past performance does not guarantee future results. Please consult your financial advisor before trading.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy Policy Page -->
+    <section id="privacy">
+      <div class="page-section">
+        <h2>🔒 Privacy Policy</h2>
+        <div class="legal-text">
+          <p><strong>Effective Date:</strong> April 2026</p>
+          <p>At KRP-CN Stock Market ("KRP-CN", "we", "us", "our"), we are committed to protecting your personal information and your right to privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website or contact us via phone/email.</p>
+          <h3>Information We Collect</h3>
+          <p>We may collect personal data such as your name, email address, phone number, and any information you voluntarily provide when you inquire about our services or subscribe to market reports. We also collect usage data (IP address, browser type) to improve user experience.</p>
+          <h3>How We Use Your Information</h3>
+          <ul>
+            <li>To provide stock market research, advisory services, and respond to your queries.</li>
+            <li>To send periodic emails regarding market insights, updates, or offers (you may opt-out).</li>
+            <li>To enhance website security, analyze trends, and improve our offerings.</li>
+          </ul>
+          <h3>Data Sharing & Security</h3>
+          <p>We do not sell, trade, or rent your personal information to third parties. We may share data with trusted service providers who assist in operating our website, subject to confidentiality agreements. We implement industry-standard security measures, but no method of transmission over the Internet is 100% secure.</p>
+          <h3>Your Rights</h3>
+          <p>You may request access, correction, or deletion of your personal data by contacting us at krprabhu.pcsnews@gmail.com. We will respond within 30 days.</p>
+          <h3>Cookies</h3>
+          <p>Our website may use cookies to enhance user experience. You can disable cookies via browser settings.</p>
+          <p>By using our website, you consent to this Privacy Policy.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Terms & Conditions Page -->
+    <section id="terms">
+      <div class="page-section">
+        <h2>📜 Terms & Conditions</h2>
+        <div class="legal-text">
+          <p><strong>Last Updated:</strong> April 2026</p>
+          <p>Welcome to KRP-CN ("the Firm"). By accessing our website, contacting us, or availing of our stock market advisory services, you agree to be bound by these Terms & Conditions.</p>
+          <h3>1. Advisory & Risk Disclaimer</h3>
+          <p>The content, research reports, and market views shared by KRP-CN are for educational and informational purposes only. Trading and investing in equities, derivatives, or commodities involve substantial risk. We do not guarantee any specific returns or profits. Clients should make independent decisions or consult with a certified financial advisor.</p>
+          <h3>2. No Investment Advice Warranty</h3>
+          <p>All information provided is based on analysis believed to be reliable, but accuracy or completeness is not warranted. KRP-CN shall not be held responsible for any losses arising from the use of our research or recommendations.</p>
+          <h3>3. Use of Services</h3>
+          <p>You agree to provide accurate contact details (phone, email) and not to misuse our advisory platform for unlawful activities. We reserve the right to refuse service to any person for any reason at any time.</p>
+          <h3>4. Intellectual Property</h3>
+          <p>All content on this website including logos, text, graphics, and reports are the property of KRP-CN and protected by copyright laws. Unauthorized reproduction or distribution is prohibited.</p>
+          <h3>5. Limitation of Liability</h3>
+          <p>To the maximum extent permitted by law, KRP-CN, its directors, employees, or partners shall not be liable for any direct, indirect, incidental, or consequential damages resulting from the use or inability to use our services.</p>
+          <h3>6. Governing Law</h3>
+          <p>These Terms shall be governed by and construed in accordance with the laws of India. Any disputes shall be subject to the exclusive jurisdiction of courts in Chennai, Tamil Nadu.</p>
+          <h3>7. Changes to Terms</h3>
+          <p>We may update these Terms from time to time. Continued use of our services implies acceptance of modified terms.</p>
+          <p>For any questions, contact us at: krprabhu.pcsnews@gmail.com or 8056099979.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Professional details & copyright inline extra section (elegant) -->
+    <div class="page-section" style="background: #fefaf5;">
+      <h2>⚡ Professional Credentials & Ethics</h2>
+      <div class="legal-text" style="display: flex; flex-wrap: wrap; gap: 28px; justify-content: space-between;">
+        <div style="flex:1;">
+          <h3>📊 Market Expertise</h3>
+          <p>KRP-CN brings over 15+ years of combined experience in Indian equity markets, technical analysis, derivatives, and portfolio structuring. Our research methodology integrates macro-economic triggers and sector rotation strategies.</p>
+        </div>
+        <div style="flex:1;">
+          <h3>🤝 Code of Conduct</h3>
+          <p>We follow SEBI (if applicable) guidelines and ethical norms. No guaranteed returns, no misleading promises. Transparency in fees, conflict-free research, and client-first approach define our professional standards.</p>
+        </div>
+        <div style="flex:1;">
+          <h3>📜 Compliance Note</h3>
+          <p>KRP-CN is an independent research and advisory firm. We recommend investors to verify all stock recommendations with certified financial planners. Registration details available upon request.</p>
+        </div>
+      </div>
+      <hr>
+      <p style="text-align: center; font-size: 0.9rem;">© 2026 KRP-CN Stock Market — Precision. Integrity. Performance.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-flex">
+      <div>
+        <h3 style="color: white; margin-bottom: 12px;">KRP-CN</h3>
+        <p>Stock Market Advisory & Research<br>Chennai | India</p>
+      </div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#terms">Terms & Conditions</a>
+      </div>
+      <div>
+        <p>📞 8056099979</p>
+        <p>✉️ krprabhu.pcsnews@gmail.com</p>
+        <p>📍 T.Nagar, Chennai - 600017</p>
+      </div>
+    </div>
+    <div class="footer-copyright">
+      <p>© <span id="currentYear"></span> KRP-CN Stock Market. All rights reserved. | Designed with professionalism for investors.</p>
+      <p style="margin-top: 8px;">DISCLAIMER: Trading in stock market involves high risks. Past performance is not indicative of future returns. Please read all offer documents carefully before investing.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // dynamic copyright year
+  document.getElementById('currentYear').innerText = new Date().getFullYear();
+
+  // smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const targetId = this.getAttribute('href');
+      if (targetId === "#" || targetId === "") return;
+      const targetElement = document.querySelector(targetId);
+      if (targetElement) {
+        e.preventDefault();
+        targetElement.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+        // update URL hash without jumping
+        history.pushState(null, null, targetId);
+      }
+    });
+  });
+</script>
+</body>
+</html>
